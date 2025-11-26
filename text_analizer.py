@@ -18,10 +18,11 @@ def conta_caratteri(testo, con_spazi=True):
 
 
 def conta_vocali(testo):
-    vocali = "aeiouAEIOU"
+    """Conta vocali nel testo"""
     contatore = 0
-    for lettera in testo:
-        if lettera in vocali:
+    vocali = "aeiouAEIOU"
+    for carattere in testo:
+        if carattere in vocali:
             contatore += 1
     return contatore
 
@@ -36,6 +37,15 @@ def parola_piu_lunga(testo):
     return piu_lunga
 
 
+def conta_consonanti(testo):
+    contatore = 0
+    vocali = "AEIOUaeiou"
+    for lettera in testo:
+        if lettera.isalpha() and lettera not in vocali:
+            contatore += 1
+    return contatore
+
+
 def analizza_testo(testo):
     """Funzione principale - usa tutte le altre"""
     print("\n=== ANALISI TESTO ===")
@@ -47,11 +57,13 @@ def analizza_testo(testo):
     num_caratteri_senza_spazi = conta_caratteri(testo, False)
     num_vocali = conta_vocali(testo)
     parola_lunga = parola_piu_lunga(testo)
+    num_consonanti = conta_consonanti(testo)
 
     print(f"Parole: {num_parole}")
     print(f"Caratteri con spazi: {num_caratteri_con_spazi}")
     print(f"Caratteri senza spazi: {num_caratteri_senza_spazi}")
     print(f"Vocali: {num_vocali}")
+    print(f"Consonanti: {num_consonanti}")
     print(f"Parola più lunga: {parola_lunga}")
 
 
